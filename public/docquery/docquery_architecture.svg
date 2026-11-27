@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="100%" height="100%" style="background:#090d16; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="ingestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="chunkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0891b2" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="embedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="vectorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="retrievalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="llmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <!-- Arrow Marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Title & Legend -->
+  <text x="30" y="38" font-size="18" font-weight="700" fill="#f1f5f9" letter-spacing="0.5">DocQuery: Modular Retrieval-Augmented Generation Architecture</text>
+  <text x="30" y="60" font-size="11" fill="#94a3b8">Multi-Source Ingestion • 384-d Dense Embeddings • ChromaDB HNSW • Scikit-Learn Cosine Ranking • Multi-LLM Synthesis</text>
+
+  <!-- Color Legend Top Right -->
+  <g transform="translate(610, 24)">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#38bdf8"/>
+    <text x="15" y="9" font-size="9" fill="#cbd5e1">Ingestion</text>
+    
+    <rect x="75" y="0" width="10" height="10" rx="2" fill="#8b5cf6"/>
+    <text x="90" y="9" font-size="9" fill="#cbd5e1">Embedding</text>
+    
+    <rect x="155" y="0" width="10" height="10" rx="2" fill="#3b82f6"/>
+    <text x="170" y="9" font-size="9" fill="#cbd5e1">ChromaDB</text>
+    
+    <rect x="235" y="0" width="10" height="10" rx="2" fill="#10b981"/>
+    <text x="250" y="9" font-size="9" fill="#cbd5e1">Multi-LLM</text>
+  </g>
+
+  <!-- ================= TOP PIPELINE: INDEXING FLOW ================= -->
+  <!-- Section Label -->
+  <rect x="30" y="80" width="160" height="20" rx="4" fill="#1e293b"/>
+  <text x="40" y="94" font-size="10" font-weight="600" fill="#38bdf8" letter-spacing="0.5">PHASE 1: INDEXING PIPELINE</text>
+
+  <!-- Stage 1: Document Ingestion -->
+  <g transform="translate(30, 110)">
+    <rect x="0" y="0" width="180" height="140" rx="8" fill="url(#ingestGrad)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="65" height="18" rx="4" fill="#0284c7" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#38bdf8">INGESTION</text>
+    
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">Multi-PDF Corpus</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• Attention Is All You Need</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• RAG Survey (Gao et al.)</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• Technical Docs (.txt)</text>
+    
+    <rect x="12" y="112" width="156" height="18" rx="3" fill="#0f172a"/>
+    <text x="20" y="125" font-size="9" fill="#38bdf8">Parser: LangChain PyPDF</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="210" y1="180" x2="250" y2="180" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Chunking & Hashing -->
+  <g transform="translate(255, 110)">
+    <rect x="0" y="0" width="195" height="140" rx="8" fill="url(#chunkGrad)" stroke="#06b6d4" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="70" height="18" rx="4" fill="#0891b2" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#22d3ee">CHUNKING</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">Text Splitter &amp; Hash</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• Chunk Size: 500 chars</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• Overlap: 50 chars</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• MD5 Deduplication IDs</text>
+
+    <rect x="12" y="112" width="171" height="18" rx="3" fill="#0f172a"/>
+    <text x="20" y="125" font-size="9" fill="#22d3ee">Yield: 320 Unique Chunks</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="450" y1="180" x2="490" y2="180" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Embedding Generator -->
+  <g transform="translate(495, 110)">
+    <rect x="0" y="0" width="210" height="140" rx="8" fill="url(#embedGrad)" stroke="#8b5cf6" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="80" height="18" rx="4" fill="#6d28d9" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#c084fc">EMBEDDINGS</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">SentenceTransformers</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• Model: all-MiniLM-L6-v2</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• Vector Dim: 384-d Dense</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• Batch Normalized Vectors</text>
+
+    <rect x="12" y="112" width="186" height="18" rx="3" fill="#0f172a"/>
+    <text x="20" y="125" font-size="9" fill="#c084fc">Local Latency: ~15ms/batch</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="705" y1="180" x2="745" y2="180" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: ChromaDB Store -->
+  <g transform="translate(750, 110)">
+    <rect x="0" y="0" width="220" height="140" rx="8" fill="url(#vectorGrad)" stroke="#3b82f6" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="90" height="18" rx="4" fill="#1d4ed8" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#60a5fa">VECTOR STORE</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">ChromaDB Persistent</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• Index: HNSW Cosine Index</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• Storage: chroma.sqlite3</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• Payload: Metadata + Texts</text>
+
+    <rect x="12" y="112" width="196" height="18" rx="3" fill="#0f172a"/>
+    <text x="20" y="125" font-size="9" fill="#60a5fa">Store: 320 Indexed Chunks</text>
+  </g>
+
+  <!-- Flow connecting ChromaDB downwards to Retrieval -->
+  <path d="M 860 250 L 860 295 L 675 295" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowBlue)"/>
+
+  <!-- ================= BOTTOM PIPELINE: QUERY & SYNTHESIS FLOW ================= -->
+  <!-- Section Label -->
+  <rect x="30" y="275" width="205" height="20" rx="4" fill="#1e293b"/>
+  <text x="40" y="289" font-size="10" font-weight="600" fill="#10b981" letter-spacing="0.5">PHASE 2: INFERENCE &amp; SYNTHESIS</text>
+
+  <!-- Query Input Box -->
+  <g transform="translate(30, 305)">
+    <rect x="0" y="0" width="180" height="145" rx="8" fill="#1e293b" fill-opacity="0.4" stroke="#475569" stroke-width="1.2"/>
+    <rect x="10" y="10" width="85" height="18" rx="4" fill="#334155"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#94a3b8">USER PROMPT</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">Natural Language</text>
+    <text x="12" y="66" font-size="10" fill="#cbd5e1">"How does self-attention</text>
+    <text x="12" y="80" font-size="10" fill="#cbd5e1">differ from traditional</text>
+    <text x="12" y="94" font-size="10" fill="#cbd5e1">recurrent architectures?"</text>
+
+    <rect x="12" y="115" width="156" height="20" rx="3" fill="#0f172a"/>
+    <text x="20" y="129" font-size="9" fill="#94a3b8">Dynamic Prompt Ingestion</text>
+  </g>
+
+  <!-- Arrow Query -> Query Encoder -->
+  <line x1="210" y1="377" x2="245" y2="377" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Query Embedder -->
+  <g transform="translate(250, 305)">
+    <rect x="0" y="0" width="175" height="145" rx="8" fill="url(#embedGrad)" stroke="#8b5cf6" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="85" height="18" rx="4" fill="#6d28d9" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#c084fc">VECTOR ENCODE</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">Query Embedding</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• Encode user prompt</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• 384-d normalized vector</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• Direct subspace mapping</text>
+
+    <rect x="12" y="115" width="151" height="20" rx="3" fill="#0f172a"/>
+    <text x="20" y="129" font-size="9" fill="#c084fc">Latency: ~4ms single-pass</text>
+  </g>
+
+  <!-- Arrow Embedder -> Retriever -->
+  <line x1="425" y1="377" x2="465" y2="377" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Scikit-Learn Cosine Ranking / Retriever -->
+  <g transform="translate(470, 305)">
+    <rect x="0" y="0" width="200" height="145" rx="8" fill="url(#retrievalGrad)" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="80" height="18" rx="4" fill="#d97706" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#fbbf24">RETRIEVER</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">Cosine Similarity</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• Scikit-learn Cosine Metric</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• Top-K Document Ranking</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• Source Attribution &amp; Meta</text>
+
+    <rect x="12" y="115" width="176" height="20" rx="3" fill="#0f172a"/>
+    <text x="20" y="129" font-size="9" fill="#fbbf24">Ranked Top-k Context Pass</text>
+  </g>
+
+  <!-- Arrow Retriever -> Multi-LLM -->
+  <line x1="670" y1="377" x2="710" y2="377" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- Multi-LLM Synthesis Generator -->
+  <g transform="translate(715, 305)">
+    <rect x="0" y="0" width="255" height="145" rx="8" fill="url(#llmGrad)" stroke="#10b981" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="105" height="18" rx="4" fill="#059669" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#34d399">MULTI-LLM ENGINE</text>
+
+    <text x="12" y="46" font-size="12" font-weight="700" fill="#f8fafc">Grounded Synthesis</text>
+    <text x="12" y="64" font-size="10" fill="#94a3b8">• OpenAI GPT-4o / GPT-5.4</text>
+    <text x="12" y="79" font-size="10" fill="#94a3b8">• Groq LPU (Allam-2-7b Fast)</text>
+    <text x="12" y="94" font-size="10" fill="#94a3b8">• Anthropic Claude 3.5 Sonnet</text>
+
+    <rect x="12" y="112" width="231" height="23" rx="3" fill="#064e3b" fill-opacity="0.5"/>
+    <text x="18" y="127" font-size="9.5" font-weight="600" fill="#34d399">Output: Fact-Checked Answer + Citations</text>
+  </g>
+
+  <!-- Outer frame border with subtle notebook style -->
+  <rect x="10" y="10" width="980" height="460" rx="10" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="6 4" opacity="0.3"/>
+</svg>

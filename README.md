@@ -74,7 +74,19 @@ My core technical focus lies at the intersection of:
 * 🔗 **GitHub Repository:** [cifar10-cnn-from-scratch](https://github.com/fireside4137/cifar10-cnn-from-scratch)
 * 🚀 **Live Demo:** https://cifar10-cnn-from-scratch-prototype.streamlit.app/
 
-### 📊 6. India Public Health Analytics Pipeline
+### ⚡ 6. DocQuery — Multi-Provider RAG Ingestion & Synthesis Pipeline
+* **Domain:** Generative AI, Information Retrieval & LLM Systems
+* **Stack:** Python, LangChain, ChromaDB, SentenceTransformers, Scikit-Learn, OpenAI GPT, Groq LPU, Anthropic Claude
+* **Key Achievements:**
+  * Implemented an end-to-end, modular Retrieval-Augmented Generation (RAG) architecture indexing multi-domain technical literature and transformer research papers (`Attention Is All You Need`, `RAG Survey`).
+  * Engineered semantic chunking via `RecursiveCharacterTextSplitter` (500 chunk size, 50 overlap) coupled with MD5-based chunk hashing for deterministic deduplication across incremental ingestion passes.
+  * Generated 384-dimensional dense semantic vector embeddings using local `sentence-transformers/all-MiniLM-L6-v2` (~15ms batch encoding latency).
+  * Maintained vector store persistence via **ChromaDB** with HNSW indexing and metadata tracking across 320 indexed chunks.
+  * Built a standalone `RAGRetriever` module utilizing **Scikit-Learn cosine similarity** to rank and extract Top-$K$ relevant context chunks with transparent distance scores.
+  * Designed a unified multi-provider synthesis interface dynamically routing grounded context prompts across **OpenAI (GPT-4o/5.4)**, **Groq LPU (Allam-2-7b ultra-fast inference)**, and **Anthropic (Claude 3.5 Sonnet)** with factual attribution constraints.
+* 🔗 **GitHub Repository:** [DocQuery](https://github.com/fireside4137/DocQuery)
+
+### 📊 7. India Public Health Analytics Pipeline
 * **Domain:** Data Science & Econometrics
 * **Stack:** Python 3.10+, Pandas, SciPy, Statsmodels, Seaborn
 * **Key Achievements:**
@@ -83,7 +95,7 @@ My core technical focus lies at the intersection of:
   * Executed independent $t$-tests ($t = 12.450, p < 0.0001, \text{Cohen's } d = 0.98$) proving high-literacy districts achieve a **+25.5% higher hospital delivery rate** (84.2% vs 58.7%).
 * 🔗 **GitHub Repository:** [India-public-health-analytics](https://github.com/fireside4137/India-public-health-analytics)
 
-### 🛒 7. SmartCart — E-Commerce Customer Segmentation System
+### 🛒 8. SmartCart — E-Commerce Customer Segmentation System
 * **Domain:** Unsupervised Machine Learning & Customer Analytics
 * **Stack:** Python 3.8+, Scikit-Learn (PCA, Agglomerative Clustering, K-Means), Pandas, Seaborn, Matplotlib, JupyterLab
 * **Key Achievements:**
@@ -94,7 +106,7 @@ My core technical focus lies at the intersection of:
   * Derived 4 actionable business personas (*Golden VIP Singles*, *High-Income Families*, *Family Shoppers*, *Digital Browsers*) with tailored marketing action matrices.
 * 🔗 **GitHub Repository:** [SmartCart](https://github.com/fireside4137/SmartCart)
 
-### 💳 8. CreditWise — Loan Approval Prediction ML Pipeline
+### 💳 9. CreditWise — Loan Approval Prediction ML Pipeline
 * **Domain:** Machine Learning & Financial Risk Modeling
 * **Stack:** Python, Scikit-Learn, Pandas, NumPy, Seaborn, Matplotlib, JupyterLab
 * **Key Achievements:**
@@ -125,6 +137,7 @@ This portfolio website was designed from scratch as a **standalone engineering p
 portfolio-website/
 ├── public/                     # Static assets (Resume.pdf, profile_picture.jpg, football photos, smartcart charts)
 │   ├── cliffwalking/           # Cliff Walking RL policy vectors, trajectories & learning curves
+│   ├── docquery/               # DocQuery modular RAG architecture SVG schematic
 │   └── smartcart/              # SmartCart EDA & PCA 3D cluster visualizations
 ├── src/
 │   ├── main.jsx                # React DOM entrypoint

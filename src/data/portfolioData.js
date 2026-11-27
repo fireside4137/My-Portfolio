@@ -68,8 +68,10 @@ export const skills = {
     "A/B Testing & EDA", "Matplotlib / Seaborn", "PyTorch", "Joblib"
   ],
   aiBiometrics: [
-    "Computer Vision (OpenCV)", "dlib 68-Landmark Predictor", "ResNet Face Embeddings", 
-    "Resemblyzer Deep Voice", "Feature Vector Embedding", "Support Vector Machines (SVM)", "Euclidean L2 Norm"
+    "RAG Architecture", "LangChain", "SentenceTransformers", "ChromaDB Vector Store",
+    "Multi-LLM Synthesis (OpenAI, Groq, Claude)", "Computer Vision (OpenCV)",
+    "dlib 68-Landmark Predictor", "ResNet Face Embeddings", "Resemblyzer Deep Voice",
+    "Feature Vector Embedding", "Support Vector Machines (SVM)", "Euclidean L2 Norm"
   ],
   backendDatabase: [
     "FastAPI", "PostgreSQL", "Row-Level Security (RLS)", "SQLAlchemy", 
@@ -265,6 +267,45 @@ export const projects = [
         "Stage 3 (High-Level Semantics): Conv2d(64→128, 3x3, p=1) → BatchNorm2d(128) → ReLU → MaxPool2d(2x2) → Dropout2d(0.25) [4x4x128].",
         "Classification Head: Flatten (2,048 spatial features) → Linear(2048→256) → ReLU → Dropout(0.5) → Linear(256→10) Logits.",
         "Deployment Dual-Stack: Packaged with Streamlit Community Cloud UI for interactive web inference and Gradio for automated public shareable tunnels."
+      ]
+    }
+  },
+{
+    id: "docquery-rag-pipeline",
+    title: "DocQuery — Multi-Provider RAG Ingestion & Synthesis Pipeline",
+    subtitle: "End-to-End Modular Retrieval-Augmented Generation Architecture with ChromaDB & Multi-LLM Routing",
+    category: "Generative AI & LLM Systems",
+    featured: true,
+    tags: ["Python", "LangChain", "ChromaDB", "SentenceTransformers", "Scikit-Learn", "OpenAI", "Groq", "Claude", "RAG"],
+    shortDescription: "Production-grade modular RAG pipeline indexing multi-domain technical research papers with 384-d dense embeddings, persistent ChromaDB vector storage, cosine ranking, and dynamic multi-provider LLM synthesis (OpenAI, Groq, Claude).",
+    metrics: [
+      { label: "Vector Dimension", value: "384-d Dense" },
+      { label: "Indexed Chunks", value: "320 Chunks" },
+      { label: "Embedding Engine", value: "all-MiniLM-L6-v2" },
+      { label: "LLM Backends", value: "OpenAI, Groq, Claude" }
+    ],
+    github: "https://github.com/fireside4137/DocQuery",
+    demo: null,
+    heatmapImage: "/docquery/docquery_architecture.svg",
+    heatmapTitle: "DocQuery Modular RAG Architecture & Synthesis Flow",
+    heatmapAlt: "Architectural diagram of DocQuery showing document ingestion, chunking, embedding generation, ChromaDB persistence, cosine ranking, and multi-LLM synthesis.",
+    heatmapDescription: "Comprehensive visual schematic of the DocQuery pipeline: ingestion of foundational AI research documents via PyPDFLoader, 500-char semantic chunking with MD5 deduplication hashing, batch generation of 384-dimensional dense vectors using all-MiniLM-L6-v2, persistent ChromaDB HNSW indexing, query-space Scikit-Learn cosine retrieval, and grounded synthesis routed across OpenAI GPT, Groq LPU, and Anthropic Claude.",
+    details: {
+      problem: "Standard Large Language Models struggle with hallucination, knowledge cutoffs, and inability to cite precise factual evidence from proprietary or technical documents. DocQuery resolves these challenges by building an end-to-end, modular Retrieval-Augmented Generation (RAG) framework capable of ingesting complex AI research corpora, deduplicating semantic segments, maintaining vector persistence, and grounding answers with verifiable citations across multiple interchangeable LLM providers.",
+      keyFindings: [
+        "Chunk Optimization: Recursive text splitting at 500 characters with 50-character overlap achieved optimal context density without exceeding sub-clause semantic boundaries across transformer architecture literature.",
+        "Deterministic Deduplication: Implemented custom MD5 hash generation per document chunk, guaranteeing zero duplicate vector entries upon re-indexing passes.",
+        "Dense Embedding Performance: Localized all-MiniLM-L6-v2 embeddings achieved ~15ms batch encoding latency while maintaining high semantic clustering fidelity for domain-specific NLP queries.",
+        "Scikit-Learn Cosine Ranking: Decoupled similarity retrieval logic into a dedicated RAGRetriever module, enabling ranked Top-K context extraction with transparent distance scoring.",
+        "Multi-LLM Swappable Backends: Integrated OpenAI (GPT-4o/5.4), Groq LPU (Allam-2-7b ultra-low latency inference), and Anthropic (Claude 3.5 Sonnet) into a unified synthesis interface with system-level anti-hallucination constraints."
+      ],
+      architecture: [
+        "Document Ingestion: LangChain PyPDFLoader pipeline ingesting core transformer literature ('Attention Is All You Need', 'RAG Survey') and technical documentation.",
+        "Semantic Chunking & Hashing: LangChain RecursiveCharacterTextSplitter with MD5 hex digest chunk identifiers stored in Chroma metadata payloads.",
+        "Embedding Pipeline: HuggingFace SentenceTransformers (all-MiniLM-L6-v2) producing 384-dimensional normalized dense vectors.",
+        "Persistent Vector Store: ChromaDB persistent client with SQLite metadata engine and HNSW cosine vector index.",
+        "Retrieval & Scoring Engine: Scikit-Learn cosine_similarity calculation ranking candidate chunks against user query embeddings.",
+        "Multi-Provider Synthesis: Abstracted LLM execution engine supporting ChatOpenAI, ChatGroq, and ChatAnthropic with grounded prompt templates."
       ]
     }
   },
