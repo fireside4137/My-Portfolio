@@ -1,21 +1,22 @@
 export const personalInfo = {
   name: "Swapnil Upadhyay",
-  title: "Aspiring Data Scientist & AI-ML Engineer",
-  tagline: "Building predictive models, AI biometrics, and multi-tenant data pipelines.",
-  bio: "Computer Science graduate (B.Tech, CGPA 8.04, GATE 2026 Qualified). Proficient in predictive modeling, statistical analysis, and real-time dashboarding. Demonstrated success building end-to-end data applications processing unstructured vision and audio data, statistical OLS regressions, and multi-tenant cloud platforms.",
+  title: "Data Scientist & AI-ML Engineer",
+  tagline: "Building production RAG pipelines, deep learning architectures, and scalable ML systems.",
+  bio: "B.Tech Computer Science graduate (2026, CGPA 8.04, GATE 2026 CS Qualified) looking for Data Scientist and AI-ML Engineer roles. Experienced in building machine learning, deep learning (PyTorch), and NLP projects — including a modular RAG pipeline with LangChain and ChromaDB, an unsupervised customer segmentation model on 2,241 records, and low-latency deployed apps using FastAPI, Streamlit, and ONNX Runtime Web. Completed a Software Development Internship (02/2026 – 07/2026) working with React, FastAPI, and Docker Compose. Skilled in Python, SQL, and PostgreSQL. Open to on-site roles in Dehradun, Noida, Gurugram, and Remote opportunities.",
   location: "Uttarakhand, India",
+  openToLocations: "Dehradun, Noida, Gurugram & Remote",
   phone: "+91 8958688502",
   email: "swapnilupadhyay4137@gmail.com",
   github: "https://github.com/fireside4137",
   linkedin: "https://www.linkedin.com/in/upadhyay-swapnil/",
   resumeUrl: "/Resume.pdf",
   profilePicture: "/profile_picture.jpg",
-  status: "Open for Data Science & Software Engineering Roles",
+  status: "Open for Data Scientist, AI-ML Engineer & Remote Roles",
   stats: [
     { label: "GATE 2026 CS Score", value: "367" },
     { label: "12th Board Score", value: "96.6%" },
     { label: "10th Board Score", value: "96.8%" },
-    { label: "OLS Regression R²", value: "0.5831" }
+    { label: "Graduation CGPA", value: "8.04" }
   ]
 };
 
@@ -65,21 +66,20 @@ export const skills = {
   dataScience: [
     "Python", "SQL", "Pandas", "NumPy", "Statsmodels", "SciPy", 
     "Scikit-Learn", "Reinforcement Learning (Q-Learning, SARSA)", "Gymnasium", "OLS Regression", "Hypothesis Testing (t-test, ANOVA)", 
-    "A/B Testing & EDA", "Matplotlib / Seaborn", "PyTorch", "Joblib"
+    "A/B Testing & EDA", "Feature Engineering", "Matplotlib / Seaborn", "Tableau"
   ],
   aiBiometrics: [
-    "RAG Architecture", "LangChain", "SentenceTransformers", "ChromaDB Vector Store",
-    "Multi-LLM Synthesis (OpenAI, Groq, Claude)", "Computer Vision (OpenCV)",
-    "dlib 68-Landmark Predictor", "ResNet Face Embeddings", "Resemblyzer Deep Voice",
-    "Feature Vector Embedding", "Support Vector Machines (SVM)", "Euclidean L2 Norm"
+    "RAG Architecture", "LangChain", "ChromaDB", "SentenceTransformers",
+    "Hugging Face (T5)", "LLM APIs (Groq, OpenAI, Anthropic)", "PyTorch (CNN, RNN)", "ONNX Runtime Web (WASM)",
+    "Computer Vision (OpenCV, dlib)", "ResNet Embeddings", "Resemblyzer Deep Voice", "NLP (NLTK)"
   ],
   backendDatabase: [
-    "FastAPI", "PostgreSQL", "Row-Level Security (RLS)", "SQLAlchemy", 
-    "Supabase Vector DB", "bcrypt Security", "Redis", "Celery", "RESTful APIs"
+    "FastAPI", "Uvicorn", "PostgreSQL", "Row-Level Security (RLS)", "SQLAlchemy", 
+    "Supabase Vector DB", "SQL (JOINs, GROUP BY, Subqueries)", "bcrypt Security", "Redis", "Celery"
   ],
   frontendDevOps: [
-    "Streamlit", "React 18", "Tailwind CSS", "Chart.js font-mono", 
-    "Docker", "Docker Compose", "Git / GitHub", "CMake", "Segno QR Code"
+    "Streamlit", "React 18", "Tailwind CSS", "Docker Compose", "Docker (basic)",
+    "ONNX Runtime", "Vercel", "Render", "Git / GitHub", "JupyterLab"
   ]
 };
 
@@ -477,10 +477,10 @@ export const experiences = [
     period: "02/2026 – 07/2026",
     type: "Industry Internship",
     bullets: [
-      "Data Processing & Backend Pipelines: Engineered backend REST APIs and asynchronous data ingestion pipelines for an enterprise Learning Management System (LMS) using Python 3.12 (FastAPI), SQLAlchemy, and PostgreSQL.",
-      "Automated Analytics & Reporting: Leveraged Pandas, openpyxl, Celery, and Redis to automate background batch data aggregation, feature reporting, and scheduled metric generation for user analytics, reducing manual reporting latency by 60%.",
-      "Data Architecture & Infrastructure: Designed structured relational schemas utilizing PostgreSQL Row-Level Security (RLS) for multi-tenant data isolation and containerized services using Docker Compose for reproducible data environments."
+      "Fixed card, sidebar, navbar, button, and form layouts on an enterprise Learning Management System (LMS) web app using React, HTML, and CSS, establishing a consistent look and feel across the platform.",
+      "Built responsive, mobile-ready layouts with React and CSS ensuring LMS pages seamlessly adapt across varied viewport sizes.",
+      "Set up containerized local development environments with Docker Compose and ran the FastAPI backend with Uvicorn, enabling seamless end-to-end testing of UI workflows against live services."
     ],
-    skills: ["Python 3.12", "FastAPI", "PostgreSQL RLS", "Pandas", "Celery", "Redis", "Docker"]
+    skills: ["React", "FastAPI", "Uvicorn", "Docker Compose", "HTML/CSS", "Python"]
   }
 ];

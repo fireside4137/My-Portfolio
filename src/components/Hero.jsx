@@ -19,7 +19,7 @@ export default function Hero({ onOpenResumeModal }) {
           </div>
           <div className="flex items-center gap-2">
             <MapPin size={12} className="text-sage-600 dark:text-sage-400" />
-            <span>Uttarakhand, India</span>
+            <span>Uttarakhand, India • Open to Dehradun, Noida, Gurugram &amp; Remote</span>
           </div>
         </div>
 
@@ -32,12 +32,12 @@ export default function Hero({ onOpenResumeModal }) {
                 {personalInfo.name}
               </h1>
               <p className="text-lg font-mono text-sage-600 dark:text-sage-400 mt-1.5 font-medium">
-                Aspiring Data Scientist &amp; AI-ML Engineer
+                {personalInfo.title}
               </p>
             </div>
 
             <p className="text-stone-700 dark:text-obsidian-200 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
-              Computer Science graduate specializing in predictive modeling, statistical econometrics, and representation learning. I build verifiable data pipelines—from diagnosing loss landscape divergence in custom PyTorch vision architectures to analyzing district-level public health regressions and engineering multi-tenant PostgreSQL systems.
+              {personalInfo.bio}
             </p>
 
             {/* Scientific Credentials Strip */}
@@ -56,7 +56,7 @@ export default function Hero({ onOpenResumeModal }) {
               </div>
               <div className="p-2.5 rounded border border-paper-400 dark:border-obsidian-500 bg-paper-50 dark:bg-obsidian-800">
                 <span className="text-[10px] text-stone-500 dark:text-obsidian-200 uppercase block">Primary Focus</span>
-                <span className="font-bold text-sage-600 dark:text-sage-400 text-sm">PyTorch &amp; ML</span>
+                <span className="font-bold text-sage-600 dark:text-sage-400 text-sm">AI-ML &amp; RAG</span>
               </div>
             </div>
 
