@@ -118,35 +118,83 @@ export const projects = [
     }
   },
 {
-    id: "telite-lms",
-    title: "Telite LMS — Multi-Tenant Learning Platform",
-    subtitle: "Enterprise Learning System with PostgreSQL RLS & Celery",
-    category: "Full-Stack & Data Architecture",
+    id: "digit-duel-mnist",
+    title: "Digit Duel — Real-Time Handwritten Digit Classifier (CNN vs. RNN)",
+    subtitle: "PyTorch Spatial vs. Sequential Architecture Benchmark Deployed Client-Side via ONNX WebAssembly",
+    category: "Deep Learning & Computer Vision",
     featured: true,
-    tags: ["Python 3.12", "FastAPI", "PostgreSQL RLS", "SQLAlchemy", "Pandas", "Redis", "Celery", "Docker"],
-    shortDescription: "Multi-tenant learning system featuring role-aware access, PostgreSQL Row-Level Security, asynchronous reporting queues, and automated workflows.",
+    tags: ["Python", "PyTorch", "ONNX Runtime Web", "WebAssembly", "CNN", "RNN", "JavaScript", "Vercel"],
+    shortDescription: "Real-time browser-based MNIST classifier pitting a 3-layer PyTorch CNN (99.22% accuracy) against a 2-layer row-scanning RNN (96.27% accuracy) using ONNX Runtime Web (<4 ms client-side inference, zero cloud cold-starts).",
     metrics: [
-      { label: "Tenant Isolation", value: "PostgreSQL RLS" },
-      { label: "Microservices", value: "6 Docker Containers" },
-      { label: "API Endpoints", value: "15+ REST Modules" },
-      { label: "Batch Runtime", value: "-60% Latency" }
+      { label: "CNN Test Accuracy", value: "99.22%" },
+      { label: "RNN Test Accuracy", value: "96.27%" },
+      { label: "ONNX WASM Latency", value: "< 4 ms" },
+      { label: "Logit Fix Gain", value: "+11.5% RNN Acc" }
     ],
-    github: null,
-    githubPrivateNote: "Proprietary Industry Project (Telite Systems Pvt. Ltd.)",
-    demo: null,
+    github: "https://github.com/fireside4137/Digit_Duel",
+    demo: "https://digitduel-web.vercel.app/",
+    heatmapImage: "/digitduel/confusion_matrix_cnn.png",
+    heatmapTitle: "CNN Confusion Matrix (99.22% Test Accuracy)",
+    heatmapAlt: "Confusion matrix for Digit Duel CNN evaluated on the 10,000-image MNIST test set.",
+    heatmapDescription: "Confusion matrix of the 3-block ConvNet across 10,000 MNIST test images (Test Loss: 0.0089), paired with Yann LeCun's 20x20 bounding-box aspect scaling and (13.5, 13.5) center-of-mass preprocessing in both Python and browser JavaScript.",
+    additionalCharts: [
+      {
+        src: "/digitduel/confusion_matrix_rnn.png",
+        alt: "RNN Confusion Matrix",
+        caption: "2-layer sequential RNN confusion matrix achieving 96.27% accuracy (Test Loss: 0.1202) across 28 row-by-row time steps."
+      },
+      {
+        src: "/digitduel/learning_curves_cnn.png",
+        alt: "CNN Training Loss Curve",
+        caption: "CNN training loss convergence over 10 epochs (~389K parameters)."
+      },
+      {
+        src: "/digitduel/learning_curves_rnn.png",
+        alt: "RNN Training Loss Curve",
+        caption: "RNN training loss convergence after removing premature sigmoid squashing before CrossEntropyLoss."
+      }
+    ],
     details: {
-      problem: "Enterprise training environments require strict tenant data separation, role-based governance across admins and learners, and reliable asynchronous reporting.",
+      problem: "Deploying PyTorch digit recognizers on standard web canvases often fails in practice (~40% accuracy despite 99% MNIST test scores) due to scale and centering mismatch, while server-hosted inference adds API latency and cold-start costs.",
       keyFindings: [
-        "Engineered RESTful APIs with FastAPI and SQLAlchemy for an enterprise Learning Management System (LMS) at Telite Systems Pvt. Ltd.",
-        "Leveraged Pandas, openpyxl, Celery, and Redis to automate background batch data aggregation, feature reporting, and scheduled user analytics, reducing manual data handling by 60%.",
-        "Designed structured relational database schemas utilizing PostgreSQL Row-Level Security (RLS) policies for multi-tenant data isolation.",
-        "Orchestrated 6-container Docker Compose microservices for Nginx, FastAPI, PostgreSQL, Redis, Celery Worker, and Celery Beat."
+        "Accidental Sigmoid Trap Debug: Early RNN runs plateaued at ~84.7% accuracy (loss ~1.53) due to applying torch.sigmoid() before nn.CrossEntropyLoss(), saturating gradients before BPTT across 28 time steps. Switching to raw logits jumped RNN accuracy to 96.27% (loss 0.1202).",
+        "Architecture Comparison: Benchmarked a ~389K-parameter 3-stage CNN (99.22% accuracy, ~3.2 ms ONNX Web latency) head-to-head against a ~41K-parameter 2-layer RNN (96.27% accuracy, ~2.1 ms ONNX Web latency).",
+        "Canvas-to-MNIST Distribution Alignment: Implemented bounding-box cropping, 20x20 aspect-preserving scaling, and center-of-mass translation to (13.5, 13.5) identically in Python and browser JS."
       ],
       architecture: [
-        "Backend: FastAPI app with domain context resolution, PyJWT authentication, and HttpOnly cookie security.",
-        "Database: PostgreSQL with Alembic migrations and SQLite fallback for local development.",
-        "Frontend: React SPA served via Nginx reverse proxy with dynamic Vite API proxying.",
-        "Analytics & Reports: Automated Pandas rollups and Redis-backed rate limiting."
+        "CNN (src/models/cnn.py): 3x Conv2d + ReLU + MaxPool2d(2,2) blocks (32 -> 64 -> 128 channels) -> Flatten(1152) -> Linear(256) -> Linear(10) raw logits.",
+        "RNN (src/models/rnn.py): Treats 28x28 images as 28 sequential 28-px rows -> 2-layer nn.RNN(28, 128, batch_first=True) -> Final hidden state Linear(128, 10).",
+        "Zero-Backend Browser Runtime: Exported both models to ONNX binaries (~1.5 MB) and executed locally via ONNX Runtime Web (WebAssembly) hosted on Vercel."
+      ]
+    }
+  },
+{
+    id: "crux-text-summarizer",
+    title: "Crux — AI Text & Dialogue Summarizer API",
+    subtitle: "Fine-Tuned Hugging Face T5 Summarization Engine with CPU-Optimized Greedy Inference",
+    category: "Generative AI & NLP",
+    featured: true,
+    tags: ["Python", "FastAPI", "PyTorch", "Hugging Face T5", "Uvicorn", "Pydantic", "Render"],
+    shortDescription: "Full-stack abstractive text and dialogue summarization REST API powered by a fine-tuned T5 encoder-decoder model, reducing CPU inference latency by ~75% (30s to 7s) and memory footprint by 50% for cloud deployment.",
+    metrics: [
+      { label: "Base Model", value: "T5 (6-Layer Enc/Dec)" },
+      { label: "CPU Latency Cut", value: "-75% (30s → 7s)" },
+      { label: "Memory Footprint", value: "~120 MB (bf16)" },
+      { label: "Decoding Mode", value: "Greedy (1 Beam)" }
+    ],
+    github: "https://github.com/fireside4137/CRUX_TextSummarizer",
+    demo: "https://crux-textsummarizer.onrender.com",
+    details: {
+      problem: "Deploying encoder-decoder transformer models like T5 on free-tier 512 MB RAM CPU containers triggers severe cold-start latency (~30s per summary) and Out-of-Memory (OOM) crashes under multi-beam search and float32 model loading.",
+      keyFindings: [
+        "75% CPU Latency Reduction: Switched generation from num_beams=4 to fast greedy decoding (num_beams=1, do_sample=False), truncated inputs to 512 tokens without full-length padding, and bounded output lengths (10–100 tokens), dropping CPU inference time from ~30s to ~7s.",
+        "Quality Guards under Greedy Search: Added repetition_penalty=1.2 and no_repeat_ngram_size=3 to prevent degenerate token loops common in single-beam decoding.",
+        "512 MB Cloud Tier Survival: Implemented thread-safe lazy loading (_model_lock) with bfloat16 precision (~120 MB vs. ~242 MB float32) and torch.set_num_threads(2) to eliminate startup OOM crashes."
+      ],
+      architecture: [
+        "FastAPI + Uvicorn Backend: Sync POST /summarize/ endpoint automatically offloads blocking inference to FastAPI's worker threadpool while keeping GET /health non-blocking.",
+        "Dual Model Serving: Loads local fine-tuned weights (./saved_summary_model) when present or automatically pulls fireside4137/Text-Summarizer from Hugging Face Hub.",
+        "Input Normalization & UI: Pydantic v2 request validation, HTML/whitespace sanitization, @torch.inference_mode() execution, and a Jinja2 HTML/JS frontend."
       ]
     }
   },
@@ -188,48 +236,6 @@ export const projects = [
         "Model – PyTorch nn.Module with 2 hidden layers (6 units each, ReLU).",
         "Training – Adam optimizer (lr = 0.001), MSE loss, batch = 32, early‑stop on validation.",
         "Deployment – Interactive Streamlit UI with sliders, presets, and CSV batch inference."
-      ]
-    }
-  },
-  {
-    id: "cliff-walking-rl-benchmark",
-    title: "Cliff Walking — Q-Learning vs. SARSA Reinforcement Learning Benchmark",
-    subtitle: "Empirical Study on On-Policy vs. Off-Policy Temporal Difference Control",
-    category: "Reinforcement Learning & Decision Science",
-    featured: true,
-    tags: ["Python", "Gymnasium", "NumPy", "Matplotlib", "Reinforcement Learning", "OOP", "Pygame"],
-    shortDescription: "Comparative benchmark analyzing the safety vs. optimality trade-off between Q-Learning (Off-Policy) and SARSA (On-Policy) on Gymnasium's 4x12 Cliff Walking environment.",
-    metrics: [
-      { label: "Q-Learning Return", value: "-13 (13 Steps)" },
-      { label: "SARSA Return", value: "-17 (17 Steps)" },
-      { label: "Benchmark Runs", value: "5 Multi-Seed Runs" },
-      { label: "Training Epochs", value: "500 Episodes" }
-    ],
-    github: "https://github.com/fireside4137/Cliff_Walking_Problem",
-    demo: null,
-    heatmapImage: "/cliffwalking/path_comparison.png",
-    heatmapTitle: "Optimal vs. Safe Trajectory Overlay on CliffWalking-v1",
-    heatmapAlt: "Grid map showing Q-Learning taking the 13-step cliff-edge route while SARSA loops around row 0 in 17 steps.",
-    heatmapDescription: "Empirical trajectory visualization on the 4x12 grid. Q-Learning (red) commits to the minimum-step ledge route (-13 reward), while SARSA (blue) selects the conservative upper detour (-17 reward) to avoid exploration drops.",
-    additionalCharts: [
-      { src: "/cliffwalking/learning_curves.png", alt: "Learning Curves", caption: "Smoothed Episodic Return & Cliff Falls Across 5 Multi-Seed Runs" },
-      { src: "/cliffwalking/q-learning_policy.png", alt: "Q-Learning Policy Grid", caption: "Q-Learning Vector Field (Greedy Optimality along Row 2 Edge)" },
-      { src: "/cliffwalking/sarsa_policy.png", alt: "SARSA Policy Grid", caption: "SARSA Vector Field (Upward Evasion from Cliff States 37-46)" },
-      { src: "/cliffwalking/expected_sarsa_policy.png", alt: "Expected SARSA Policy", caption: "Expected SARSA Policy (Variance Reduction via Expectation)" }
-    ],
-    details: {
-      problem: "Evaluate how on-policy vs. off-policy TD control handles catastrophic risk. In a 4x12 grid where stepping into the cliff incurs a -100 penalty, algorithms must decide whether to hazard the minimum-distance edge or route around the hazard.",
-      keyFindings: [
-        "Q-Learning (Off-Policy) converges to the theoretical optimal path (13 steps, -13 return) by evaluating max Q(S', a), completely ignoring its own ε-greedy exploration risk during training.",
-        "SARSA (On-Policy) factors in exploratory stumbles, learning that states adjacent to the cliff have negative expected value. It deliberately settles on a safer 17-step detour route (-17 return).",
-        "During 5-seed statistical training, Q-Learning suffered frequent cliff drops (-100 rewards), resulting in high online variance, whereas SARSA stabilized online reward significantly earlier.",
-        "Expected SARSA achieved the optimal 13-step path with lower update variance by taking the mathematical expectation over all policy actions instead of sample transitions."
-      ],
-      architecture: [
-        "Modular OOP Architecture: Engineered BaseAgent abstract class with common ε-greedy action selection and Q-table state management.",
-        "Vector Field Visualizer: Custom Matplotlib engine plotting directional policy arrows (↑, →, ↓, ←) and agent trajectories.",
-        "Multi-Seed Benchmarking: Automated evaluation across 5 independent random seeds with rolling moving average smoothing and standard error bands.",
-        "Gymnasium Integration: CLI runner supporting dynamic episode control, custom learning rates (α), discount factors (γ), and optional Pygame rendering."
       ]
     }
   },
@@ -306,6 +312,171 @@ export const projects = [
         "Persistent Vector Store: ChromaDB persistent client with SQLite metadata engine and HNSW cosine vector index.",
         "Retrieval & Scoring Engine: Scikit-Learn cosine_similarity calculation ranking candidate chunks against user query embeddings.",
         "Multi-Provider Synthesis: Abstracted LLM execution engine supporting ChatOpenAI, ChatGroq, and ChatAnthropic with grounded prompt templates."
+      ]
+    }
+  },
+{
+    id: "telite-lms",
+    title: "Telite LMS — Multi-Tenant Learning Platform",
+    subtitle: "Enterprise Learning System with PostgreSQL RLS & Celery",
+    category: "Full-Stack & Data Architecture",
+    featured: true,
+    tags: ["Python 3.12", "FastAPI", "PostgreSQL RLS", "SQLAlchemy", "Pandas", "Redis", "Celery", "Docker"],
+    shortDescription: "Multi-tenant learning system featuring role-aware access, PostgreSQL Row-Level Security, asynchronous reporting queues, and automated workflows.",
+    metrics: [
+      { label: "Tenant Isolation", value: "PostgreSQL RLS" },
+      { label: "Microservices", value: "6 Docker Containers" },
+      { label: "API Endpoints", value: "15+ REST Modules" },
+      { label: "Batch Runtime", value: "-60% Latency" }
+    ],
+    github: null,
+    githubPrivateNote: "Proprietary Industry Project (Telite Systems Pvt. Ltd.)",
+    demo: null,
+    details: {
+      problem: "Enterprise training environments require strict tenant data separation, role-based governance across admins and learners, and reliable asynchronous reporting.",
+      keyFindings: [
+        "Engineered RESTful APIs with FastAPI and SQLAlchemy for an enterprise Learning Management System (LMS) at Telite Systems Pvt. Ltd.",
+        "Leveraged Pandas, openpyxl, Celery, and Redis to automate background batch data aggregation, feature reporting, and scheduled user analytics, reducing manual data handling by 60%.",
+        "Designed structured relational database schemas utilizing PostgreSQL Row-Level Security (RLS) policies for multi-tenant data isolation.",
+        "Orchestrated 6-container Docker Compose microservices for Nginx, FastAPI, PostgreSQL, Redis, Celery Worker, and Celery Beat."
+      ],
+      architecture: [
+        "Backend: FastAPI app with domain context resolution, PyJWT authentication, and HttpOnly cookie security.",
+        "Database: PostgreSQL with Alembic migrations and SQLite fallback for local development.",
+        "Frontend: React SPA served via Nginx reverse proxy with dynamic Vite API proxying.",
+        "Analytics & Reports: Automated Pandas rollups and Redis-backed rate limiting."
+      ]
+    }
+  },
+{
+    id: "flappybird-dueling-dqn",
+    title: "FlappyBird — Deep Q-Network & Dueling DQN Agent",
+    subtitle: "Autonomous Gymnasium Reinforcement Learning with Experience Replay & Value-Advantage Decoupling",
+    category: "Reinforcement Learning & Decision Science",
+    featured: true,
+    tags: ["Python", "PyTorch", "Gymnasium", "Deep Q-Learning", "Dueling DQN", "YAML", "Pygame"],
+    shortDescription: "End-to-end Deep Reinforcement Learning system training autonomous agents on FlappyBird-v0 (12-D state vector), comparing Standard DQN against Dueling DQN with decoupled State-Value V(s) and Advantage A(s, a) streams.",
+    metrics: [
+      { label: "Dueling Peak Reward", value: "24.1 (Ep 6.3K)" },
+      { label: "Standard DQN Peak", value: "24.7 (Ep 106.7K)" },
+      { label: "100-Ep Rolling Avg", value: "3.71 vs 2.62" },
+      { label: "State Vector", value: "12-D Continuous" }
+    ],
+    github: "https://github.com/fireside4137/FlappyBird_Deep_Q_Network",
+    demo: null,
+    details: {
+      problem: "Standard tabular Q-learning cannot scale to continuous 12-dimensional observation spaces in arcade physics environments like FlappyBird-v0, while naive DQN updates often suffer from Q-value overestimation and slow convergence.",
+      keyFindings: [
+        "16.8x Faster Peak Convergence: Dueling DQN reached a peak episode reward of 24.1 by episode 6,344 (100-episode rolling average 3.71, TD-loss 0.0516), whereas Standard DQN required 106,762 episodes to achieve a comparable 24.7 peak (rolling average 2.62).",
+        "Stable Off-Policy Optimization: Combined SmoothL1Loss (Huber loss), target network synchronization every 1,000 steps, 100K-capacity FIFO NumPy replay buffer, and epsilon decay (1.0 -> 0.05 at 0.995 per episode).",
+        "Memory-Safe Replay Storage: Stored lightweight NumPy arrays in the replay buffer rather than PyTorch tensors to avoid GPU/MPS memory leaks across 100K+ episodes."
+      ],
+      architecture: [
+        "Standard DQN (dqn.py): Feed-forward network mapping State(12) -> Linear(12, 256) -> ReLU -> Linear(256, 2) Q-values [Idle, Flap].",
+        "Dueling DQN (dqn.py): Shared 256-unit trunk splitting into Value stream V(s) and Advantage stream A(s, a), aggregated via Q(s, a) = V(s) + (A(s, a) - mean(A)).",
+        "YAML Config & Evaluation: Parameter profiles in parameters.yaml, automatic MPS/CUDA/CPU hardware selection, and headless MP4 gameplay recording via RecordVideo."
+      ]
+    }
+  },
+{
+    id: "cliff-walking-rl-benchmark",
+    title: "Cliff Walking — Q-Learning vs. SARSA Reinforcement Learning Benchmark",
+    subtitle: "Empirical Study on On-Policy vs. Off-Policy Temporal Difference Control",
+    category: "Reinforcement Learning & Decision Science",
+    featured: true,
+    tags: ["Python", "Gymnasium", "NumPy", "Matplotlib", "Reinforcement Learning", "OOP", "Pygame"],
+    shortDescription: "Comparative benchmark analyzing the safety vs. optimality trade-off between Q-Learning (Off-Policy) and SARSA (On-Policy) on Gymnasium's 4x12 Cliff Walking environment.",
+    metrics: [
+      { label: "Q-Learning Return", value: "-13 (13 Steps)" },
+      { label: "SARSA Return", value: "-17 (17 Steps)" },
+      { label: "Benchmark Runs", value: "5 Multi-Seed Runs" },
+      { label: "Training Epochs", value: "500 Episodes" }
+    ],
+    github: "https://github.com/fireside4137/Cliff_Walking_Problem",
+    demo: null,
+    heatmapImage: "/cliffwalking/path_comparison.png",
+    heatmapTitle: "Optimal vs. Safe Trajectory Overlay on CliffWalking-v1",
+    heatmapAlt: "Grid map showing Q-Learning taking the 13-step cliff-edge route while SARSA loops around row 0 in 17 steps.",
+    heatmapDescription: "Empirical trajectory visualization on the 4x12 grid. Q-Learning (red) commits to the minimum-step ledge route (-13 reward), while SARSA (blue) selects the conservative upper detour (-17 reward) to avoid exploration drops.",
+    additionalCharts: [
+      { src: "/cliffwalking/learning_curves.png", alt: "Learning Curves", caption: "Smoothed Episodic Return & Cliff Falls Across 5 Multi-Seed Runs" },
+      { src: "/cliffwalking/q-learning_policy.png", alt: "Q-Learning Policy Grid", caption: "Q-Learning Vector Field (Greedy Optimality along Row 2 Edge)" },
+      { src: "/cliffwalking/sarsa_policy.png", alt: "SARSA Policy Grid", caption: "SARSA Vector Field (Upward Evasion from Cliff States 37-46)" },
+      { src: "/cliffwalking/expected_sarsa_policy.png", alt: "Expected SARSA Policy", caption: "Expected SARSA Policy (Variance Reduction via Expectation)" }
+    ],
+    details: {
+      problem: "Evaluate how on-policy vs. off-policy TD control handles catastrophic risk. In a 4x12 grid where stepping into the cliff incurs a -100 penalty, algorithms must decide whether to hazard the minimum-distance edge or route around the hazard.",
+      keyFindings: [
+        "Q-Learning (Off-Policy) converges to the theoretical optimal path (13 steps, -13 return) by evaluating max Q(S', a), completely ignoring its own ε-greedy exploration risk during training.",
+        "SARSA (On-Policy) factors in exploratory stumbles, learning that states adjacent to the cliff have negative expected value. It deliberately settles on a safer 17-step detour route (-17 return).",
+        "During 5-seed statistical training, Q-Learning suffered frequent cliff drops (-100 rewards), resulting in high online variance, whereas SARSA stabilized online reward significantly earlier.",
+        "Expected SARSA achieved the optimal 13-step path with lower update variance by taking the mathematical expectation over all policy actions instead of sample transitions."
+      ],
+      architecture: [
+        "Modular OOP Architecture: Engineered BaseAgent abstract class with common ε-greedy action selection and Q-table state management.",
+        "Vector Field Visualizer: Custom Matplotlib engine plotting directional policy arrows (↑, →, ↓, ←) and agent trajectories.",
+        "Multi-Seed Benchmarking: Automated evaluation across 5 independent random seeds with rolling moving average smoothing and standard error bands.",
+        "Gymnasium Integration: CLI runner supporting dynamic episode control, custom learning rates (α), discount factors (γ), and optional Pygame rendering."
+      ]
+    }
+  },
+{
+    id: "imdb-sentiment-rnn",
+    title: "IMDB Sentiment Analysis — Leakage-Free TF-IDF & PyTorch RNN",
+    subtitle: "Modular NLP Classification Package with Strict Train-Test Isolation, CI & Unit Tests",
+    category: "NLP & Machine Learning Engineering",
+    featured: true,
+    tags: ["Python", "PyTorch", "Scikit-Learn", "TF-IDF", "NLTK", "Pytest", "Mypy", "GitHub Actions"],
+    shortDescription: "Production-structured sentiment classification pipeline across 50,000 IMDB movie reviews, fixing TF-IDF data leakage and malformed preprocessing with modular src/ packaging, BCEWithLogitsLoss, early stopping, and full CI.",
+    metrics: [
+      { label: "Corpus Size", value: "50K Reviews" },
+      { label: "Test Accuracy", value: "~85.6%" },
+      { label: "Vocabulary Cap", value: "5,000 TF-IDF" },
+      { label: "Engineering CI", value: "Pytest + Mypy" }
+    ],
+    github: "https://github.com/fireside4137/IMDB_Sentiment_Analysis_RNN",
+    demo: null,
+    details: {
+      problem: "Notebook-based NLP prototypes commonly introduce subtle train-test TF-IDF leakage, punctuation-before-HTML stripping bugs, and unstable manual sigmoids paired with binary cross-entropy loss.",
+      keyFindings: [
+        "Eliminated Data Leakage: Refactored preprocessing so raw reviews undergo 80/20 train-test split strictly prior to fitting TfidfVectorizer(max_features=5000), raising evaluation validity (~85.6% benchmark accuracy).",
+        "Ordered Text Normalization: Enforced deterministic cleaning order (HTML tag removal -> punctuation cleaning -> tokenization -> stop-word filtering -> Porter stemming) via NLTK.",
+        "Numerical Stability & Early Stopping: Replaced manual sigmoid + BCELoss with raw RNN logits passed directly into nn.BCEWithLogitsLoss() alongside configurable patience-based EarlyStopping."
+      ],
+      architecture: [
+        "Modular Python Package (src/): Decoupled preprocess.py, model.py (many-to-one PyTorch RNN, hidden_size=128), train.py, infer.py, and utils.py.",
+        "Artifact Persistence & CLI: Exports trained weights (rnn_model.pt) and fitted vectorizer (tfidf_vectorizer.pkl) for standalone CLI inference (python -m src.infer).",
+        "Software Quality Automation: Enforced formatting and type safety via black, isort, flake8, mypy, pre-commit hooks, and pytest coverage in CI."
+      ]
+    }
+  },
+{
+    id: "ai-personal-assistant",
+    title: "AI Personal Assistant — Flask & OpenAI Responses Web App",
+    subtitle: "Lightweight Dual-Workflow Assistant for General Q&A and Structured Email Summarization",
+    category: "Generative AI & Web Engineering",
+    featured: true,
+    tags: ["Python", "Flask", "OpenAI API", "Gunicorn", "JavaScript", "HTML/CSS", "python-dotenv"],
+    shortDescription: "Lightweight Flask and Gunicorn web application integrating the OpenAI Responses API for interactive Q&A and concise 2–3 sentence email summarization with validated JSON error handling and async vanilla JS UI.",
+    metrics: [
+      { label: "Backend Stack", value: "Flask + Gunicorn" },
+      { label: "LLM Interface", value: "OpenAI Responses" },
+      { label: "API Endpoints", value: "POST /ask, /summarize" },
+      { label: "Output Limit", value: "512 Max Tokens" }
+    ],
+    github: "https://github.com/fireside4137/AI_Personal_Assistant",
+    demo: null,
+    details: {
+      problem: "Everyday knowledge tasks like quick technical lookups and digesting lengthy emails benefit from a minimal, fast-loading interface without heavy frontend framework overhead or unhandled API failures.",
+      keyFindings: [
+        "Unified LLM Helper: Abstracted system prompting, token caps (max_output_tokens=512), and structured HTTP error mapping (400 empty input, 500 config error, 502 upstream OpenAI failure) into generate_response().",
+        "Reusable Async Frontend Handler: Built a single attachFormHandler() vanilla JS wrapper managing FormData submissions, loading indicators, button locking, and accessible error display across both forms.",
+        "Production-Ready Serving: Configured environment-driven model selection via python-dotenv and multi-worker WSGI serving with Gunicorn."
+      ],
+      architecture: [
+        "Flask Backend (main.py): Exposes GET / UI view plus POST /ask and POST /summarize JSON endpoints.",
+        "OpenAI Python SDK: Calls client.responses.create with role-specific system prompts ('personal assistant' and 'expert email assistant').",
+        "Frontend (templates/index.html + static/style.css): Clean zero-dependency HTML5, CSS3, and Fetch API client."
       ]
     }
   },
