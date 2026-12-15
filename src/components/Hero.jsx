@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Download, Eye, Github, Linkedin, Mail, MapPin, Award, CheckCircle2 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import SubstackIcon from './SubstackIcon';
 
 export default function Hero({ onOpenResumeModal }) {
   return (
@@ -107,6 +108,16 @@ export default function Hero({ onOpenResumeModal }) {
                   title="LinkedIn Profile"
                 >
                   <Linkedin size={15} />
+                </a>
+                <a
+                  href={personalInfo.substack}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded border border-paper-400 dark:border-obsidian-500 text-stone-700 dark:text-obsidian-200 hover:text-[#FF6719] dark:hover:text-[#FF6719] hover:bg-paper-200 dark:hover:bg-obsidian-800 transition-all"
+                  title="Substack Publications (@randomexposures)"
+                  aria-label="Substack Profile"
+                >
+                  <SubstackIcon size={15} />
                 </a>
               </div>
             </div>

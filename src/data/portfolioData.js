@@ -9,6 +9,7 @@ export const personalInfo = {
   email: "swapnilupadhyay4137@gmail.com",
   github: "https://github.com/fireside4137",
   linkedin: "https://www.linkedin.com/in/upadhyay-swapnil/",
+  substack: "https://substack.com/@randomexposures",
   resumeUrl: "/Resume.pdf",
   profilePicture: "/profile_picture.jpg",
   status: "Open for Data Scientist, AI-ML Engineer & Remote Roles",
@@ -80,6 +81,10 @@ export const skills = {
   frontendDevOps: [
     "Streamlit", "React 18", "Tailwind CSS", "Docker Compose", "Docker (basic)",
     "ONNX Runtime", "Vercel", "Render", "Git / GitHub", "JupyterLab"
+  ],
+  softSkills: [
+    "Writing & Storytelling", "Analytical Problem Solving", "Technical Communication",
+    "Team Collaboration", "Sportsmanship & Leadership"
   ]
 };
 

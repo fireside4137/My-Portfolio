@@ -1,5 +1,7 @@
 import React from 'react';
-import { skills } from '../data/portfolioData';
+import { ExternalLink } from 'lucide-react';
+import { skills, personalInfo } from '../data/portfolioData';
+import SubstackIcon from './SubstackIcon';
 
 export default function Skills() {
   const categories = [
@@ -44,6 +46,49 @@ export default function Skills() {
               </div>
             </div>
           ))}
+
+          {/* 05 // Soft Skills & Substack Publications */}
+          <div className="md:col-span-2 p-5 rounded-xl bg-paper-50 dark:bg-obsidian-800/60 border border-paper-400 dark:border-obsidian-500 space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-paper-300 dark:border-obsidian-700">
+              <h3 className="text-sm font-mono font-semibold text-paper-900 dark:text-obsidian-50 flex items-center gap-2">
+                <span className="text-sage-600 dark:text-sage-400 font-bold">05 //</span> Soft Skills &amp; Writing
+              </h3>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 font-mono text-xs">
+              {skills.softSkills.map((skill) => (
+                <span key={skill} className="px-2.5 py-1 rounded bg-paper-100 dark:bg-obsidian-900 text-stone-700 dark:text-obsidian-200 border border-paper-300 dark:border-obsidian-700 hover:border-sage-600 dark:hover:border-sage-400 transition-colors">
+                  {skill}
+                </span>
+              ))}
+            </div>
+
+            <div className="pt-3 border-t border-paper-300 dark:border-obsidian-700 flex flex-col items-start gap-3">
+              <p className="text-sm text-stone-700 dark:text-obsidian-100 font-sans leading-relaxed">
+                I occasionally write about things that I feel a connect with,{' '}
+                <a
+                  href={personalInfo.substack}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sage-600 dark:text-sage-400 underline underline-offset-4 hover:text-sage-700 dark:hover:text-sage-300 font-medium"
+                >
+                  here is the link
+                </a>
+                , if you want to be in on the connection space.
+              </p>
+
+              <a
+                href={personalInfo.substack}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-2 rounded bg-paper-100 dark:bg-obsidian-900 hover:bg-paper-200 dark:hover:bg-obsidian-700 text-stone-900 dark:text-obsidian-50 font-mono text-xs font-medium inline-flex items-center gap-2 border border-paper-400 dark:border-obsidian-500 hover:border-[#FF6719] dark:hover:border-[#FF6719] transition-all"
+              >
+                <SubstackIcon size={14} className="text-[#FF6719]" />
+                <span>Read Publications on Substack</span>
+                <ExternalLink size={12} className="text-stone-500 dark:text-obsidian-300" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

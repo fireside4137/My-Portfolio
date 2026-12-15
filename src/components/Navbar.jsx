@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Github, Linkedin, Mail, Menu, X, Sun, Moon, FileText } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import SubstackIcon from './SubstackIcon';
 
 export default function Navbar({ onOpenResumeModal, theme, onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
@@ -101,6 +102,16 @@ export default function Navbar({ onOpenResumeModal, theme, onToggleTheme }) {
                 title="LinkedIn Profile"
               >
                 <Linkedin size={16} />
+              </a>
+              <a
+                href={personalInfo.substack}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-1.5 text-stone-600 dark:text-obsidian-200 hover:text-[#FF6719] dark:hover:text-[#FF6719] rounded transition-colors"
+                title="Substack Publications"
+                aria-label="Substack Profile"
+              >
+                <SubstackIcon size={15} />
               </a>
               <a
                 href="#contact"

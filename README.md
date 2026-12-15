@@ -181,11 +181,12 @@ portfolio-website/
 │   ├── hooks/
 │   │   └── useAccessibleDialog.js  # Accessible focus-trap & Escape handler for modals
 │   └── components/
-│       ├── Navbar.jsx              # Responsive header with theme toggle & section links
-│       ├── Hero.jsx                # Headline, bio, credentials strip, avatar & resume actions
+│       ├── Navbar.jsx              # Responsive header with theme toggle, social links (GitHub, LinkedIn, Substack) & nav
+│       ├── Hero.jsx                # Headline, bio, credentials strip, avatar, Substack/social & resume actions
 │       ├── Projects.jsx            # Chronological research log cards (`LOG-01`..`LOG-14`) with inline figures
 │       ├── ProjectModal.jsx        # Deep-dive case study modal with metrics & diagnostic charts
-│       ├── Skills.jsx              # Categorized 4-quadrant technical stack ledger
+│       ├── Skills.jsx              # Categorized 4-quadrant technical stack ledger + Soft Skills & Substack card
+│       ├── SubstackIcon.jsx        # Reusable Substack SVG brand icon component
 │       ├── Experience.jsx          # Work experience, education & achievements timeline
 │       ├── FootballPhotosModal.jsx # Image lightbox carousel for sports achievements
 │       ├── ResumeModal.jsx         # Inline PDF resume viewer popup
@@ -231,4 +232,4 @@ portfolio-website/
 Distributed under the MIT License. See `LICENSE` for details.
 
 ---
-**Created by Swapnil Upadhyay** • [LinkedIn](https://www.linkedin.com/in/upadhyay-swapnil/) • [GitHub](https://github.com/fireside4137) • [Email](mailto:swapnilupadhyay4137@gmail.com)
+**Created by Swapnil Upadhyay** • [LinkedIn](https://www.linkedin.com/in/upadhyay-swapnil/) • [GitHub](https://github.com/fireside4137) • [Substack](https://substack.com/@randomexposures) • [Email](mailto:swapnilupadhyay4137@gmail.com)
