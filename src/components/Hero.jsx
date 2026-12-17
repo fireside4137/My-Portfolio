@@ -57,7 +57,7 @@ export default function Hero({ onOpenResumeModal }) {
               </div>
               <div className="p-2.5 rounded border border-paper-400 dark:border-obsidian-500 bg-paper-50 dark:bg-obsidian-800">
                 <span className="text-[10px] text-stone-500 dark:text-obsidian-200 uppercase block">Primary Focus</span>
-                <span className="font-bold text-sage-600 dark:text-sage-400 text-sm">AI-ML &amp; RAG</span>
+                <span className="font-bold text-sage-600 dark:text-sage-400 text-sm">AI-ML, RAG &amp; Agents</span>
               </div>
             </div>
 

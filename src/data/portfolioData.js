@@ -1,8 +1,8 @@
 export const personalInfo = {
   name: "Swapnil Upadhyay",
   title: "Data Scientist & AI-ML Engineer",
-  tagline: "Building production RAG pipelines, deep learning architectures, and scalable ML systems.",
-  bio: "B.Tech Computer Science graduate (2026, CGPA 8.04, GATE 2026 CS Qualified) looking for Data Scientist and AI-ML Engineer roles. Experienced in building machine learning, deep learning (PyTorch), and NLP projects — including a modular RAG pipeline with LangChain and ChromaDB, an unsupervised customer segmentation model on 2,241 records, and low-latency deployed apps using FastAPI, Streamlit, and ONNX Runtime Web. Completed a Software Development Internship (02/2026 – 07/2026) working with React, FastAPI, and Docker Compose. Skilled in Python, SQL, and PostgreSQL. Open to on-site roles in Dehradun, Noida, Gurugram, and Remote opportunities.",
+  tagline: "Building Agentic AI workflows, production RAG pipelines, deep learning architectures, and scalable ML systems.",
+  bio: "B.Tech Computer Science graduate (2026, CGPA 8.04, GATE 2026 CS Qualified) looking for Data Scientist and AI-ML Engineer roles. Experienced in building machine learning, deep learning (PyTorch), NLP, and Agentic AI workflows — including multi-agent systems with Agno and Groq, a modular RAG pipeline with LangChain and ChromaDB, an unsupervised customer segmentation model on 2,241 records, and low-latency deployed apps using FastAPI, Streamlit, and ONNX Runtime Web. Completed a Software Development Internship (02/2026 – 07/2026) working with React, FastAPI, and Docker Compose. Skilled in Python, SQL, and PostgreSQL. Open to on-site roles in Dehradun, Noida, Gurugram, and Remote opportunities.",
   location: "Uttarakhand, India",
   openToLocations: "Dehradun, Noida, Gurugram & Remote",
   phone: "+91 8958688502",
@@ -70,13 +70,15 @@ export const skills = {
     "A/B Testing & EDA", "Feature Engineering", "Matplotlib / Seaborn", "Tableau"
   ],
   aiBiometrics: [
+    "Agentic AI (Agno)", "Multi-Agent Orchestration", "Tool Calling & Persistent Memory",
     "RAG Architecture", "LangChain", "ChromaDB", "SentenceTransformers",
-    "Hugging Face (T5)", "LLM APIs (Groq, OpenAI, Anthropic)", "PyTorch (CNN, RNN)", "ONNX Runtime Web (WASM)",
+    "Hugging Face (T5)", "LLM APIs (Groq, OpenAI, Anthropic)", "Firecrawl & ElevenLabs",
+    "PyTorch (CNN, RNN)", "ONNX Runtime Web (WASM)",
     "Computer Vision (OpenCV, dlib)", "ResNet Embeddings", "Resemblyzer Deep Voice", "NLP (NLTK)"
   ],
   backendDatabase: [
-    "FastAPI", "Uvicorn", "PostgreSQL", "Row-Level Security (RLS)", "SQLAlchemy", 
-    "Supabase Vector DB", "SQL (JOINs, GROUP BY, Subqueries)", "bcrypt Security", "Redis", "Celery"
+    "FastAPI", "Flask", "Uvicorn", "PostgreSQL", "Row-Level Security (RLS)", "SQLAlchemy", 
+    "SQLite (Agent Memory)", "Supabase Vector DB", "SQL (JOINs, GROUP BY, Subqueries)", "bcrypt Security", "Redis", "Celery"
   ],
   frontendDevOps: [
     "Streamlit", "React 18", "Tailwind CSS", "Docker Compose", "Docker (basic)",
@@ -317,6 +319,42 @@ export const projects = [
         "Persistent Vector Store: ChromaDB persistent client with SQLite metadata engine and HNSW cosine vector index.",
         "Retrieval & Scoring Engine: Scikit-Learn cosine_similarity calculation ranking candidate chunks against user query embeddings.",
         "Multi-Provider Synthesis: Abstracted LLM execution engine supporting ChatOpenAI, ChatGroq, and ChatAnthropic with grounded prompt templates."
+      ]
+    }
+  },
+{
+    id: "agentic-ai-agno-workflows",
+    title: "Agentic AI — Multi-Agent Workflows & Tool-Calling Suite (Agno)",
+    subtitle: "Containerized YouTube Analyzer UI, SQLite Persistent Memory, Financial Analyst & Multi-Agent Team",
+    category: "Generative AI & Agentic Workflows",
+    featured: true,
+    tags: ["Python 3.14", "Agno", "Groq", "Streamlit", "SQLite", "Docker", "YFinance", "Firecrawl", "ElevenLabs"],
+    shortDescription: "Python 3.14 workspace of autonomous AI agents and a multi-agent Team built with Agno and Groq LLMs, featuring a Dockerized Streamlit YouTube Video Analyzer UI, SQLite persistent memory (agno.db), live financial research, and multimodal audio synthesis.",
+    metrics: [
+      { label: "Agent Framework", value: "Agno + Groq" },
+      { label: "LLM Backends", value: "gpt-oss-120b / qwen3.8" },
+      { label: "Agent Modules", value: "5 Autonomous Workflows" },
+      { label: "UI Container", value: "Docker + Streamlit" }
+    ],
+    github: "https://github.com/fireside4137/Agentic_AI",
+    demo: null,
+    heatmapImage: "/agenticai/agentic_architecture.svg",
+    heatmapTitle: "Agno Multi-Agent Architecture & Tool Ecosystem",
+    heatmapAlt: "Architectural diagram of the Agentic AI suite showing the Dockerized Streamlit YouTube Analyzer, Agno Team coordinator, SQLite memory, Finance analyst, and Firecrawl/ElevenLabs audio agent.",
+    heatmapDescription: "System schematic of the Agentic_AI workspace: a containerized Streamlit frontend (ui.py) caching the YouTubeTools agent (youtube_analyzer.py) on Python 3.14.6, paired with complementary Agno modules for multi-agent Team delegation (team.py), SQLite-persisted user memory (memory.py), financial tool calling (finance.py), and web crawling + ElevenLabs synthesis (agent.py).",
+    details: {
+      problem: "Single-turn LLM prompts lack live tool access, cross-turn persistent memory, and structured multi-agent delegation—failing on tasks requiring real-time video transcript extraction, up-to-date financial lookups, or coordinated specialist outputs.",
+      keyFindings: [
+        "Containerized YouTube Video Analyzer (ui.py + youtube_analyzer.py): Built a Streamlit web app backed by Agno's YouTubeTools (youtube-transcript-api) and Groq (openai/gpt-oss-120b), caching the agent via @st.cache_resource and enforcing structured timestamp verification ([start_time, end_time, summary]) to prevent timestamp hallucination.",
+        "Multi-Agent Team Orchestration (team.py): Implemented an Agno Team coordinator (Answer & Translation Team) running Groq (qwen/qwen3.8-27b) to route and surface outputs across English, Chinese, and Hindi specialist sub-agents.",
+        "Stateful Persistent Memory (memory.py): Connected Agno to SqliteDb(db_file='agno.db') with add_history_to_context=True and update_memory_on_run=True to track conversation history and extract persistent per-user memories.",
+        "Autonomous Tool Selection (finance.py & agent.py): Built an investment analyst combining YFinanceTools, DuckDuckGoTools, and WebSearchTools with datetime injection, plus a multimodal composer chaining WebSearchTools, FirecrawlTools, and ElevenLabsTools (eleven_multilingual_v2)."
+      ],
+      architecture: [
+        "Web UI & Caching (ui.py): Streamlit app exposing URL input and spinner execution, caching build_youtube_agent() with @st.cache_resource for fast reruns.",
+        "Agent Core (youtube_analyzer.py): Agent(tools=[YouTubeTools()]) using textwrap.dedent step-by-step analytical instructions and Groq gpt-oss-120b.",
+        "Multi-Agent & Memory Layers (team.py, memory.py): Team coordination with show_members_responses=True alongside SQLAlchemy-backed SQLite memory persistence (agno.db).",
+        "Docker Deployment: Built on python:3.14.6 exposing port 8501 with .dockerignore rules excluding secrets (.env), local venv, and SQLite/audio artifacts."
       ]
     }
   },

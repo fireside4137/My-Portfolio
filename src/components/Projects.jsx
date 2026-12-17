@@ -22,7 +22,7 @@ export default function Projects() {
             Research Logs &amp; Technical Case Studies
           </h2>
           <p className="text-sm text-stone-600 dark:text-obsidian-200 mt-2 max-w-2xl font-sans leading-relaxed">
-            Direct empirical investigations, mathematical formulations, and production systems across Deep Learning, Econometrics, and Unsupervised AI. Click any entry to examine the complete methodology and architecture.
+            Direct empirical investigations, mathematical formulations, and production systems across Agentic AI, Deep Learning, Econometrics, and Unsupervised AI. Click any entry to examine the complete methodology and architecture.
           </p>
         </div>
 

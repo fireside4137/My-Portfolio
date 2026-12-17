@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="100%" height="100%" style="background:#090d16; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
+  <defs>
+    <linearGradient id="uiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="teamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="toolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="memGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="audioGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0891b2" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Title & Legend -->
+  <text x="30" y="38" font-size="18" font-weight="700" fill="#f1f5f9" letter-spacing="0.5">Agentic AI Suite: Agno Multi-Agent &amp; Tool-Calling Architecture</text>
+  <text x="30" y="60" font-size="11" fill="#94a3b8">Agno Framework • Groq (gpt-oss-120b / qwen3.8-27b) • Streamlit UI • Docker (Python 3.14.6) • SQLite Persistent Memory</text>
+
+  <!-- Color Legend -->
+  <g transform="translate(615, 24)">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#38bdf8"/>
+    <text x="15" y="9" font-size="9" fill="#cbd5e1">Streamlit + Docker</text>
+
+    <rect x="120" y="0" width="10" height="10" rx="2" fill="#8b5cf6"/>
+    <text x="135" y="9" font-size="9" fill="#cbd5e1">Agno + Groq</text>
+
+    <rect x="215" y="0" width="10" height="10" rx="2" fill="#10b981"/>
+    <text x="230" y="9" font-size="9" fill="#cbd5e1">Team / Tools</text>
+  </g>
+
+  <!-- TOP LAYER: STREAMLIT APP & YOUTUBE ANALYZER -->
+  <rect x="30" y="80" width="235" height="20" rx="4" fill="#1e293b"/>
+  <text x="40" y="94" font-size="10" font-weight="600" fill="#38bdf8" letter-spacing="0.5">WEB APP: DOCKERIZED YOUTUBE ANALYZER</text>
+
+  <!-- Stage 1: Streamlit UI -->
+  <g transform="translate(30, 110)">
+    <rect x="0" y="0" width="275" height="135" rx="8" fill="url(#uiGrad)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="108" height="18" rx="4" fill="#0284c7" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#38bdf8">STREAMLIT + DOCKER</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">ui.py (Port 8501)</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• Base Image: python:3.14.6</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• @st.cache_resource get_agent()</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• URL input -&gt; agent.run() report</text>
+
+    <rect x="12" y="110" width="251" height="18" rx="3" fill="#0f172a"/>
+    <text x="20" y="123" font-size="9" fill="#38bdf8">Eliminates per-rerun agent rebuild</text>
+  </g>
+
+  <line x1="305" y1="177" x2="355" y2="177" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- Stage 2: YouTube Agent Core -->
+  <g transform="translate(360, 110)">
+    <rect x="0" y="0" width="295" height="135" rx="8" fill="url(#coreGrad)" stroke="#8b5cf6" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="110" height="18" rx="4" fill="#6d28d9" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#c084fc">YOUTUBE AGENT</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">youtube_analyzer.py</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• LLM: Groq(id="openai/gpt-oss-120b")</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• Tool: YouTubeTools() captions API</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• Strict anti-hallucination prompt</text>
+
+    <rect x="12" y="110" width="271" height="18" rx="3" fill="#0f172a"/>
+    <text x="20" y="123" font-size="9" fill="#c084fc">Fetches live metadata &amp; timestamps</text>
+  </g>
+
+  <line x1="655" y1="177" x2="700" y2="177" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- Stage 3: Output -->
+  <g transform="translate(705, 110)">
+    <rect x="0" y="0" width="265" height="135" rx="8" fill="url(#teamGrad)" stroke="#10b981" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="115" height="18" rx="4" fill="#059669" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#34d399">STRUCTURED OUTPUT</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">Timestamped Breakdown</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">1. Video Overview &amp; Type</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">2. [start, end, detailed_summary]</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">3. Key Takeaways &amp; References</text>
+
+    <rect x="12" y="110" width="241" height="18" rx="3" fill="#064e3b" fill-opacity="0.5"/>
+    <text x="18" y="123" font-size="9" font-weight="600" fill="#34d399">Grounded Markdown Video Report</text>
+  </g>
+
+  <!-- BOTTOM LAYER: WORKSPACE AGENTIC PATTERNS -->
+  <rect x="30" y="268" width="295" height="20" rx="4" fill="#1e293b"/>
+  <text x="40" y="282" font-size="10" font-weight="600" fill="#fbbf24" letter-spacing="0.5">COMPLEMENTARY WORKSPACE AGENT MODULES</text>
+
+  <!-- Card 1: team.py -->
+  <g transform="translate(30, 298)">
+    <rect x="0" y="0" width="225" height="152" rx="8" fill="url(#teamGrad)" stroke="#10b981" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="95" height="18" rx="4" fill="#059669" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#34d399">TEAM ROUTER</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">team.py (Multi-Agent)</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• Team Leader: qwen3.8-27b</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• Sub-Agents: English,</text>
+    <text x="12" y="96" font-size="10" fill="#94a3b8">  Chinese &amp; Hindi Agents</text>
+    <text x="12" y="112" font-size="10" fill="#94a3b8">• show_members_responses</text>
+
+    <rect x="12" y="125" width="201" height="18" rx="3" fill="#0f172a"/>
+    <text x="18" y="138" font-size="9" fill="#34d399">Multi-Agent Delegation</text>
+  </g>
+
+  <!-- Card 2: memory.py -->
+  <g transform="translate(268, 298)">
+    <rect x="0" y="0" width="225" height="152" rx="8" fill="url(#memGrad)" stroke="#3b82f6" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="110" height="18" rx="4" fill="#1d4ed8" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#60a5fa">STATEFUL MEMORY</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">memory.py (SQLite)</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• Backend: SqliteDb(agno.db)</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• add_history_to_context</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• update_memory_on_run</text>
+    <text x="12" y="114" font-size="10" fill="#94a3b8">• Per-user memory recall</text>
+
+    <rect x="12" y="125" width="201" height="18" rx="3" fill="#0f172a"/>
+    <text x="18" y="138" font-size="9" fill="#60a5fa">Persistent User Context</text>
+  </g>
+
+  <!-- Card 3: finance.py -->
+  <g transform="translate(506, 298)">
+    <rect x="0" y="0" width="225" height="152" rx="8" fill="url(#toolGrad)" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="115" height="18" rx="4" fill="#d97706" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#fbbf24">FINANCE ANALYST</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">finance.py (Research)</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• YFinanceTools (Stocks)</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• DuckDuckGoTools + Web</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• add_datetime_to_context</text>
+    <text x="12" y="114" font-size="10" fill="#94a3b8">• Tabular FX/Stock reports</text>
+
+    <rect x="12" y="125" width="201" height="18" rx="3" fill="#0f172a"/>
+    <text x="18" y="138" font-size="9" fill="#fbbf24">Live Market Tool Calling</text>
+  </g>
+
+  <!-- Card 4: agent.py -->
+  <g transform="translate(744, 298)">
+    <rect x="0" y="0" width="226" height="152" rx="8" fill="url(#audioGrad)" stroke="#06b6d4" stroke-width="1.2" stroke-opacity="0.6"/>
+    <rect x="10" y="10" width="120" height="18" rx="4" fill="#0891b2" fill-opacity="0.4"/>
+    <text x="16" y="23" font-size="9" font-weight="700" fill="#22d3ee">WEB &amp; AUDIO AGENT</text>
+
+    <text x="12" y="48" font-size="12" font-weight="700" fill="#f8fafc">agent.py (Multimodal)</text>
+    <text x="12" y="66" font-size="10" fill="#94a3b8">• FirecrawlTools (Scrape)</text>
+    <text x="12" y="82" font-size="10" fill="#94a3b8">• WebSearchTools</text>
+    <text x="12" y="98" font-size="10" fill="#94a3b8">• ElevenLabsTools (v2 Audio)</text>
+    <text x="12" y="114" font-size="10" fill="#94a3b8">• Root audio file export</text>
+
+    <rect x="12" y="125" width="202" height="18" rx="3" fill="#0f172a"/>
+    <text x="18" y="138" font-size="9" fill="#22d3ee">Web Crawl + TTS Synthesis</text>
+  </g>
+
+  <!-- Subtle outer frame -->
+  <rect x="10" y="10" width="980" height="460" rx="10" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="6 4" opacity="0.3"/>
+</svg>

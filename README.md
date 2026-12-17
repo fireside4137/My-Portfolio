@@ -8,7 +8,7 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14.0-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-> A modern, high-performance, responsive personal portfolio website built in a **Notebook Chronology** layout (with dual Light Paper & Dark Obsidian modes) to showcase **Generative AI / RAG pipelines**, **Deep Learning & Reinforcement Learning systems**, **Data Science pipelines**, and **Full-Stack Engineering projects**.
+> A modern, high-performance, responsive personal portfolio website built in a **Notebook Chronology** layout (with dual Light Paper & Dark Obsidian modes) to showcase **Agentic AI workflows**, **Generative AI / RAG pipelines**, **Deep Learning & Reinforcement Learning systems**, **Data Science pipelines**, and **Full-Stack Engineering projects**.
 
 ---
 
@@ -17,7 +17,7 @@
 I am a **Computer Science Graduate (B.Tech 2026, CGPA 8.04, GATE 2026 CS Qualified - Score 367)** from **THDC Institute of Hydropower Engineering and Technology (THDC-IHET)** and an alumnus of **Sainik School Ghorakhal (10th: 96.8%)** and **DAV Centenary Public School (12th: 96.6%)**.
 
 My core technical focus lies at the intersection of:
-1. **Generative AI, NLP & RAG Systems:** Modular RAG pipelines (**LangChain**, **ChromaDB**, **SentenceTransformers**), fine-tuned Hugging Face **T5** inference optimization, and LLM API integrations (OpenAI, Groq, Anthropic Claude).
+1. **Agentic AI, RAG & NLP Systems:** Autonomous multi-agent workflows (**Agno**, SQLite persistent memory, tool-calling via YFinance/Firecrawl/YouTubeTools/ElevenLabs), modular RAG pipelines (**LangChain**, **ChromaDB**, **SentenceTransformers**), fine-tuned Hugging Face **T5** inference optimization, and LLM APIs (OpenAI, Groq, Anthropic Claude).
 2. **Deep Learning, Vision & Biometrics:** PyTorch CNN/RNN architectures, browser-side **ONNX Runtime Web (WebAssembly)** deployments, facial recognition (`dlib` 128-d embeddings + Linear SVM), and deep audio speaker verification (`Resemblyzer` 256-d d-vectors + `Librosa` DSP).
 3. **Reinforcement Learning & Decision Systems:** Deep RL (**DQN**, **Dueling DQN**) and tabular TD control (**Q-Learning**, **SARSA**, **Expected SARSA**) on Gymnasium benchmarks.
 4. **Data Analytics & Econometric Modeling:** OLS regression, hypothesis testing ($t$-tests, ANOVA, $\chi^2$), PCA dimensionality reduction, and unsupervised clustering.
@@ -27,7 +27,7 @@ My core technical focus lies at the intersection of:
 
 ## 🌟 Featured Projects Highlighted in Portfolio
 
-> Projects with **Live Deployments** are listed first (`LOG-01`–`LOG-05`), followed by repository and research implementations (`LOG-06`–`LOG-14`).
+> Projects with **Live Deployments** are listed first (`LOG-01`–`LOG-05`), followed by repository and research implementations (`LOG-06`–`LOG-15`).
 
 ### 🎯 1. MarkIt — AI Powered Biometric Attendance System
 * **Domain:** AI, Computer Vision & Deep Voice Biometrics
@@ -87,14 +87,23 @@ My core technical focus lies at the intersection of:
   * Integrated a unified synthesis interface across **OpenAI**, **Groq (`allam-2-7b`)**, and **Anthropic Claude** models.
 * 🔗 **GitHub Repository:** [DocQuery](https://github.com/fireside4137/DocQuery)
 
-### 🏢 7. Telite LMS — Multi-Tenant Learning Platform
+### 🤖 7. Agentic AI — Multi-Agent Workflows & Tool-Calling Suite (Agno)
+* **Domain:** Generative AI & Agentic Workflows
+* **Stack:** Python 3.14, Agno, Groq (`openai/gpt-oss-120b`, `qwen/qwen3.8-27b`), Streamlit, SQLite (`agno.db`), Docker, `YFinanceTools`, `YouTubeTools`, `FirecrawlTools`, `ElevenLabsTools`
+* **Key Achievements:**
+  * **YouTube Video Analyzer App (`youtube_analyzer.py` + `ui.py` + `Dockerfile`):** Containerized Streamlit app (`python:3.14.6`) caching an Agno `YouTubeTools` agent (`@st.cache_resource`) to extract transcripts, verify timestamps against captions, and produce structured breakdowns.
+  * **Multi-Agent Team & Persistent Memory (`team.py` + `memory.py`):** Coordinated a Groq-backed `Team` router delegating across English, Chinese, and Hindi sub-agents alongside SQLite (`SqliteDb`) conversation/user memory tracking.
+  * **Financial & Multimodal Tool Agents (`finance.py` + `agent.py`):** Built an investment analyst using `YFinanceTools`, `DuckDuckGoTools`, and `WebSearchTools`, plus a web-crawling audio composer integrating `FirecrawlTools` and `ElevenLabsTools`.
+* 🔗 **GitHub Repository:** [Agentic_AI](https://github.com/fireside4137/Agentic_AI)
+
+### 🏢 8. Telite LMS — Multi-Tenant Learning Platform
 * **Domain:** Full-Stack & Data Architecture (Software Development Internship @ Telite Systems Pvt. Ltd.)
 * **Stack:** Python 3.12, FastAPI, PostgreSQL RLS, SQLAlchemy, Pandas, Redis, Celery, Docker
 * **Key Achievements:**
   * Engineered backend REST APIs and asynchronous batch data reporting pipelines for an enterprise Learning Management System (LMS).
   * Reduced batch report generation latency by **60%** using Celery task queues and Redis caching, and implemented PostgreSQL Row-Level Security (RLS) for multi-tenant isolation.
 
-### 🐦 8. FlappyBird — Deep Q-Network & Dueling DQN Agent
+### 🐦 9. FlappyBird — Deep Q-Network & Dueling DQN Agent
 * **Domain:** Reinforcement Learning & Decision Science
 * **Stack:** Python, PyTorch, Gymnasium, Deep Q-Learning, Dueling DQN, YAML, Pygame
 * **Key Achievements:**
@@ -103,7 +112,7 @@ My core technical focus lies at the intersection of:
   * Combined Huber loss (`SmoothL1Loss`), target network syncing, NumPy-backed FIFO replay memory (100K transitions), YAML hyperparameter profiles, and headless MP4 evaluation recording.
 * 🔗 **GitHub Repository:** [FlappyBird_Deep_Q_Network](https://github.com/fireside4137/FlappyBird_Deep_Q_Network)
 
-### 🧗 9. Cliff Walking — Q-Learning vs. SARSA Reinforcement Learning Benchmark
+### 🧗 10. Cliff Walking — Q-Learning vs. SARSA Reinforcement Learning Benchmark
 * **Domain:** Reinforcement Learning & Decision Science
 * **Stack:** Python, Farama Gymnasium, NumPy, Matplotlib, OOP Architecture, Pygame
 * **Key Achievements:**
@@ -111,7 +120,7 @@ My core technical focus lies at the intersection of:
   * Quantified the Optimality vs. Safety trade-off across 5 independent 500-episode seeds: Q-Learning follows the risky cliff-edge (13 steps, $-13$ return) while SARSA learns the safer upper detour (17 steps, $-17$ return).
 * 🔗 **GitHub Repository:** [Cliff_Walking_Problem](https://github.com/fireside4137/Cliff_Walking_Problem)
 
-### 🎬 10. IMDB Sentiment Analysis — Leakage-Free TF-IDF & PyTorch RNN
+### 🎬 11. IMDB Sentiment Analysis — Leakage-Free TF-IDF & PyTorch RNN
 * **Domain:** NLP & Machine Learning Engineering
 * **Stack:** Python, PyTorch, Scikit-Learn, TF-IDF, NLTK, Pytest, Mypy, GitHub Actions
 * **Key Achievements:**
@@ -120,7 +129,7 @@ My core technical focus lies at the intersection of:
   * Automated engineering quality checks with `pytest`, `black`, `isort`, `flake8`, `mypy`, and pre-commit hooks.
 * 🔗 **GitHub Repository:** [IMDB_Sentiment_Analysis_RNN](https://github.com/fireside4137/IMDB_Sentiment_Analysis_RNN)
 
-### 🤖 11. AI Personal Assistant — Flask & OpenAI Responses Web App
+### 🤖 12. AI Personal Assistant — Flask & OpenAI Responses Web App
 * **Domain:** Generative AI & Web Engineering
 * **Stack:** Python, Flask, OpenAI API, Gunicorn, JavaScript, HTML/CSS, `python-dotenv`
 * **Key Achievements:**
@@ -128,14 +137,14 @@ My core technical focus lies at the intersection of:
   * Implemented structured HTTP/JSON validation and error handling (`400`/`500`/`502`) paired with an async Vanilla JS (`fetch` + `FormData`) frontend.
 * 🔗 **GitHub Repository:** [AI_Personal_Assistant](https://github.com/fireside4137/AI_Personal_Assistant)
 
-### 📊 12. India Public Health Analytics Pipeline
+### 📊 13. India Public Health Analytics Pipeline
 * **Domain:** Data Science & Econometrics
 * **Stack:** Python 3.10+, Pandas, SciPy, Statsmodels, Seaborn
 * **Key Achievements:**
   * Analyzed **96 public health indicators across 637 Indian districts** (NFHS-4 dataset) with OLS linear regression ($R^2 = 0.5831, p < 0.0001, \text{VIF} < 10$), independent $t$-tests (+25.5% hospital births in high female-literacy districts), and ANOVA.
 * 🔗 **GitHub Repository:** [India-public-health-analytics](https://github.com/fireside4137/India-public-health-analytics)
 
-### 🛒 13. SmartCart — E-Commerce Customer Segmentation System
+### 🛒 14. SmartCart — E-Commerce Customer Segmentation System
 * **Domain:** Machine Learning & Unsupervised AI
 * **Stack:** Python 3.8+, Scikit-Learn (PCA, Agglomerative Clustering, K-Means), Pandas, Seaborn, Matplotlib, JupyterLab
 * **Key Achievements:**
@@ -143,7 +152,7 @@ My core technical focus lies at the intersection of:
   * Selected **Agglomerative Hierarchical Clustering (Ward linkage)** over K-Means for cleaner boundary separation, profiling 4 actionable buyer personas (*Golden VIP Singles*, *High-Income Families*, *Family Shoppers*, *Digital Browsers*).
 * 🔗 **GitHub Repository:** [SmartCart](https://github.com/fireside4137/SmartCart)
 
-### 💳 14. CreditWise — Loan Approval Prediction ML Pipeline
+### 💳 15. CreditWise — Loan Approval Prediction ML Pipeline
 * **Domain:** Machine Learning & Financial Risk Modeling
 * **Stack:** Python, Scikit-Learn, Pandas, NumPy, Seaborn, Matplotlib, JupyterLab
 * **Key Achievements:**
@@ -167,6 +176,7 @@ This portfolio website was designed from scratch emphasizing clean editorial rea
 portfolio-website/
 ├── public/                         # Static assets (Resume.pdf, profile_picture.jpg, football photos, CreditWise charts)
 │   ├── CNN/                        # Custom 3-stage CNN architecture SVG
+│   ├── agenticai/                  # Agno multi-agent & tool-calling architecture SVG schematic
 │   ├── PowerPredict/               # PowerPredict loss curves, residuals & NN architecture diagram
 │   ├── cliffwalking/               # Cliff Walking RL policy vectors, trajectories & learning curves
 │   ├── digitduel/                  # Digit Duel CNN & RNN confusion matrices & training curves
@@ -177,13 +187,13 @@ portfolio-website/
 │   ├── App.jsx                     # Main application layout & Light/Dark theme state wrapper
 │   ├── index.css                   # Tailwind directives & base typography styles
 │   ├── data/
-│   │   └── portfolioData.js        # Single source of truth for bio, skills, experience & 14 projects
+│   │   └── portfolioData.js        # Single source of truth for bio, skills, experience & 15 projects
 │   ├── hooks/
 │   │   └── useAccessibleDialog.js  # Accessible focus-trap & Escape handler for modals
 │   └── components/
 │       ├── Navbar.jsx              # Responsive header with theme toggle, social links (GitHub, LinkedIn, Substack) & nav
 │       ├── Hero.jsx                # Headline, bio, credentials strip, avatar, Substack/social & resume actions
-│       ├── Projects.jsx            # Chronological research log cards (`LOG-01`..`LOG-14`) with inline figures
+│       ├── Projects.jsx            # Chronological research log cards (`LOG-01`..`LOG-15`) with inline figures
 │       ├── ProjectModal.jsx        # Deep-dive case study modal with metrics & diagnostic charts
 │       ├── Skills.jsx              # Categorized 4-quadrant technical stack ledger + Soft Skills & Substack card
 │       ├── SubstackIcon.jsx        # Reusable Substack SVG brand icon component

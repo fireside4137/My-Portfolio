@@ -6,7 +6,7 @@ import SubstackIcon from './SubstackIcon';
 export default function Skills() {
   const categories = [
     { title: "Statistical Modeling & Machine Learning", items: skills.dataScience },
-    { title: "Deep Learning & Representation AI", items: skills.aiBiometrics },
+    { title: "Deep Learning, Agentic AI & GenAI", items: skills.aiBiometrics },
     { title: "Distributed Backend & Relational Architecture", items: skills.backendDatabase },
     { title: "Scientific Visualization & Data Tooling", items: skills.frontendDevOps }
   ];
@@ -25,7 +25,7 @@ export default function Skills() {
             Capabilities &amp; Scientific Stack
           </h2>
           <p className="text-sm text-stone-600 dark:text-obsidian-200 mt-2 max-w-2xl font-sans leading-relaxed">
-            Proficiencies across mathematical statistics, neural network regularization, database isolation, and high-performance inference.
+            Proficiencies across mathematical statistics, agentic workflows, neural network regularization, database isolation, and high-performance inference.
           </p>
         </div>
 
